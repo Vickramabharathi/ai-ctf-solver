@@ -2,14 +2,15 @@
 ============================================
 API v1 Router Aggregator
 ============================================
-Mounts authentication, user management, and health check routes
-under the /api/v1 prefix.
+Mounts authentication, user management, challenges,
+and diagnostics routes under the /api/v1 prefix.
 ============================================
 """
 
 from fastapi import APIRouter
 
 from app.api.v1.auth.routes import router as auth_router
+from app.api.v1.challenges.routes import router as challenges_router
 from app.api.v1.health.routes import router as health_router
 from app.api.v1.users.routes import router as users_router
 
@@ -25,6 +26,12 @@ api_v1_router.include_router(
     users_router,
     prefix="/users",
     tags=["Users & RBAC"],
+)
+
+api_v1_router.include_router(
+    challenges_router,
+    prefix="/challenges",
+    tags=["Challenges & Workspaces"],
 )
 
 api_v1_router.include_router(

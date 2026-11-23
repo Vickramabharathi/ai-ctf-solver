@@ -35,6 +35,8 @@ httpx==0.28.1
 # --- Utilities ---
 python-dotenv==1.0.1
 python-multipart==0.0.20
+py7zr>=1.1.4
+filetype>=1.2.0
 
 # --- Development & Quality ---
 ruff==0.8.6

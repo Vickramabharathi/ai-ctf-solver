@@ -7,7 +7,10 @@ seeds initial roles, and provides pre-authenticated API clients.
 ============================================
 """
 
+import shutil
+import tempfile
 from collections.abc import AsyncGenerator
+from pathlib import Path
 
 import pytest
 import pytest_asyncio
@@ -18,6 +21,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
+from app.core.config import settings
 from app.core.security import create_access_token, hash_password
 from app.database.base import Base
 from app.database.models.role import Role
@@ -46,7 +50,11 @@ TestingSessionLocal = async_sessionmaker(
 
 @pytest_asyncio.fixture(scope="session", autouse=True)
 async def setup_test_database():
-    """Creates database schema and default roles once per test session."""
+    """Creates database schema, default roles, and isolated test workspace."""
+    test_workspaces = tempfile.mkdtemp(prefix="test_workspaces_")
+    orig_workspace_root = settings.WORKSPACE_ROOT
+    settings.WORKSPACE_ROOT = test_workspaces
+
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
@@ -61,6 +69,10 @@ async def setup_test_database():
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
     await test_engine.dispose()
+
+    settings.WORKSPACE_ROOT = orig_workspace_root
+    if Path(test_workspaces).exists():
+        shutil.rmtree(test_workspaces, ignore_errors=True)
 
 
 @pytest_asyncio.fixture

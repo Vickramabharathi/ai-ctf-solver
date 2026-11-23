@@ -45,6 +45,25 @@ class Settings(BaseSettings):
     # ---- Rate Limiting ----
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 120
 
+    # ---- Workspaces & File Storage ----
+    WORKSPACE_ROOT: str = str(PROJECT_ROOT / "workspaces")
+    MAX_UPLOAD_SIZE_BYTES: int = 100 * 1024 * 1024  # 100 MB
+    MAX_EXTRACTION_SIZE_BYTES: int = 500 * 1024 * 1024  # 500 MB (Zip Bomb guard)
+    MAX_EXTRACTION_FILES_COUNT: int = 1000  # Zip Bomb file count guard
+    ALLOWED_UPLOAD_EXTENSIONS: list[str] = [
+        # Archives
+        "zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz",
+        # Executables & Binaries
+        "elf", "exe", "dll", "so", "bin", "out", "o", "dylib",
+        # Forensics & Network
+        "pcap", "pcapng", "cap", "raw", "img", "dd", "dmp",
+        # Media & Documents
+        "png", "jpg", "jpeg", "gif", "bmp", "svg", "webp",
+        "pdf", "txt", "log", "doc", "docx", "csv", "xml", "json", "yaml", "yml",
+        # Source & Scripts
+        "py", "c", "cpp", "h", "hpp", "java", "sh", "bash", "ps1", "asm", "s", "go", "rs", "js", "html",
+    ]
+
     # ---- Database (PostgreSQL) ----
     POSTGRES_USER: str = "ctfsolver"
     POSTGRES_PASSWORD: str = "ctfsolver_secret"  # noqa: S105

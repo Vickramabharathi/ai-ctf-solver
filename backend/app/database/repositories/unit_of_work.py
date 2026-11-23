@@ -2,8 +2,8 @@
 ============================================
 Unit of Work (UoW) Pattern
 ============================================
-Maintains a list of repositories affected by a business transaction
-and coordinates the writing out of changes and atomic commits.
+Coordinates atomic multi-repository business transactions:
+users, roles, audit_logs, challenges, challenge_files, workspaces, artifacts.
 ============================================
 """
 
@@ -11,9 +11,13 @@ from abc import ABC, abstractmethod
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.database.repositories.artifact_repository import ArtifactRepository
 from app.database.repositories.audit_repository import AuditLogRepository
+from app.database.repositories.challenge_file_repository import ChallengeFileRepository
+from app.database.repositories.challenge_repository import ChallengeRepository
 from app.database.repositories.role_repository import RoleRepository
 from app.database.repositories.user_repository import UserRepository
+from app.database.repositories.workspace_repository import WorkspaceRepository
 from app.database.session import async_session_maker
 
 
@@ -23,6 +27,10 @@ class AbstractUnitOfWork(ABC):
     users: UserRepository
     roles: RoleRepository
     audit_logs: AuditLogRepository
+    challenges: ChallengeRepository
+    challenge_files: ChallengeFileRepository
+    workspaces: WorkspaceRepository
+    artifacts: ArtifactRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -47,7 +55,7 @@ class AbstractUnitOfWork(ABC):
 class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
     """
     Concrete SQLAlchemy implementation of the Unit of Work pattern.
-    Provides atomic transactions across multiple repositories.
+    Provides atomic transactions across all system repositories.
     """
 
     def __init__(self, session_factory: async_sessionmaker[AsyncSession] | None = None):
@@ -59,6 +67,10 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.users = UserRepository(self._session)
         self.roles = RoleRepository(self._session)
         self.audit_logs = AuditLogRepository(self._session)
+        self.challenges = ChallengeRepository(self._session)
+        self.challenge_files = ChallengeFileRepository(self._session)
+        self.workspaces = WorkspaceRepository(self._session)
+        self.artifacts = ArtifactRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
