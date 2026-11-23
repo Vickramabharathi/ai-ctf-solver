@@ -1,0 +1,87 @@
+# ============================================
+# CTF Solver - .gitignore
+# ============================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# ---------- IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ---------- Environment ----------
+.env
+.env.local
+.env.production
+.env.*.local
+
+# ---------- Docker ----------
+docker-compose.override.yml
+
+# ---------- Database ----------
+*.db
+*.sqlite3
+
+# ---------- Logs ----------
+logs/
+*.log
+
+# ---------- Testing ----------
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+# ---------- Node / Frontend ----------
+node_modules/
+frontend/build/
+frontend/dist/
+.next/
+.nuxt/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------- Misc ----------
+*.bak
+*.tmp
+*.temp
+.cache/
+*.pid
+
+# ---------- Knowledge Base Vectors ----------
+chroma_data/
+
+# ---------- Security - Never commit these ----------
+*.pem
+*.key
+*.crt
+*.csr

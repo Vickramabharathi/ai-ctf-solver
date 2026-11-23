@@ -1,0 +1,62 @@
+# ============================================
+# Ruff Configuration - Python Linter & Formatter
+# ============================================
+# Ruff is an extremely fast Python linter written in Rust.
+# It replaces flake8, isort, pycodestyle, and more.
+# ============================================
+
+[tool.ruff]
+# Target Python version
+target-version = "py312"
+
+# Maximum line length (matches Black's default)
+line-length = 120
+
+# Directories to exclude from linting
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "alembic/versions",
+    "node_modules",
+]
+
+[tool.ruff.lint]
+# Rules to enable:
+# E  = pycodestyle errors
+# F  = pyflakes
+# W  = pycodestyle warnings
+# I  = isort (import sorting)
+# N  = pep8-naming
+# UP = pyupgrade
+# B  = flake8-bugbear (common bugs)
+# S  = flake8-bandit (security)
+select = ["E", "F", "W", "I", "N", "UP", "B", "S"]
+
+# Rules to ignore:
+# S101 = assert usage (fine in tests)
+# S104 = binding to 0.0.0.0 (intentional for Docker)
+# B008 = function call in default argument (FastAPI Depends pattern)
+ignore = ["S101", "S104", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Disable security warnings in tests (assert, hardcoded passwords, etc.)
+"tests/**/*.py" = ["S"]
+
+[tool.ruff.lint.isort]
+# isort configuration for consistent import ordering
+known-first-party = ["app"]
+
+# ============================================
+# Pytest Configuration
+# ============================================
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"

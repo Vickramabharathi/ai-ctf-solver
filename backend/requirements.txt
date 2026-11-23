@@ -1,0 +1,44 @@
+# ============================================
+# CTF Solver - Backend Dependencies
+# ============================================
+# Phase 1: Project Foundation
+# Phase 2: Backend Infrastructure & Auth (PostgreSQL, SQLAlchemy 2.0, Alembic, JWT, RBAC)
+# ============================================
+
+# --- Web Framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# --- Database & ORM ---
+sqlalchemy[asyncio]>=2.0.36
+asyncpg>=0.30.0
+aiosqlite>=0.20.0
+greenlet>=3.1.1
+alembic>=1.14.0
+
+# --- Security & Authentication ---
+passlib[bcrypt]>=1.9.5
+bcrypt>=5.0.0
+python-jose[cryptography]>=3.5.0
+email-validator>=2.2.0
+
+# --- Configuration ---
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# --- Logging ---
+structlog==24.4.0
+
+# --- HTTP Client ---
+httpx==0.28.1
+
+# --- Utilities ---
+python-dotenv==1.0.1
+python-multipart==0.0.20
+
+# --- Development & Quality ---
+ruff==0.8.6
+
+# --- Testing ---
+pytest==8.3.4
+pytest-asyncio==0.25.0
