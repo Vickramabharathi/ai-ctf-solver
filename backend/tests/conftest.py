@@ -7,10 +7,14 @@ seeds initial roles, and provides pre-authenticated API clients.
 ============================================
 """
 
+import os
 import shutil
 import tempfile
 from collections.abc import AsyncGenerator
 from pathlib import Path
+
+# Set test environment BEFORE importing any app modules
+os.environ["APP_ENV"] = "testing"
 
 import pytest
 import pytest_asyncio
@@ -157,6 +161,12 @@ def admin_headers(seeded_admin_user: User) -> dict[str, str]:
     """Authorization header with valid Admin JWT token."""
     token = create_access_token(subject=seeded_admin_user.id, roles=seeded_admin_user.role_names)
     return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def admin_token_headers(admin_headers: dict[str, str]) -> dict[str, str]:
+    """Alias for admin_headers."""
+    return admin_headers
 
 
 @pytest.fixture

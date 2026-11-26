@@ -11,11 +11,17 @@ from abc import ABC, abstractmethod
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.database.repositories.analysis_job_repository import AnalysisJobRepository
+from app.database.repositories.analysis_result_repository import AnalysisResultRepository
 from app.database.repositories.artifact_repository import ArtifactRepository
 from app.database.repositories.audit_repository import AuditLogRepository
 from app.database.repositories.challenge_file_repository import ChallengeFileRepository
 from app.database.repositories.challenge_repository import ChallengeRepository
+from app.database.repositories.evidence_repository import EvidenceRepository
+from app.database.repositories.indicator_repository import IndicatorRepository
+from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.role_repository import RoleRepository
+from app.database.repositories.tool_execution_repository import ToolExecutionRepository
 from app.database.repositories.user_repository import UserRepository
 from app.database.repositories.workspace_repository import WorkspaceRepository
 from app.database.session import async_session_maker
@@ -31,6 +37,12 @@ class AbstractUnitOfWork(ABC):
     challenge_files: ChallengeFileRepository
     workspaces: WorkspaceRepository
     artifacts: ArtifactRepository
+    analysis_jobs: AnalysisJobRepository
+    analysis_results: AnalysisResultRepository
+    plugins: PluginRepository
+    indicators: IndicatorRepository
+    evidence: EvidenceRepository
+    tool_executions: ToolExecutionRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -71,6 +83,12 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.challenge_files = ChallengeFileRepository(self._session)
         self.workspaces = WorkspaceRepository(self._session)
         self.artifacts = ArtifactRepository(self._session)
+        self.analysis_jobs = AnalysisJobRepository(self._session)
+        self.analysis_results = AnalysisResultRepository(self._session)
+        self.plugins = PluginRepository(self._session)
+        self.indicators = IndicatorRepository(self._session)
+        self.evidence = EvidenceRepository(self._session)
+        self.tool_executions = ToolExecutionRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:

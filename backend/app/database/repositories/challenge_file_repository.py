@@ -30,6 +30,10 @@ class ChallengeFileRepository(BaseRepository[ChallengeFile]):
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
 
+    async def list_by_challenge(self, challenge_id: int) -> list[ChallengeFile]:
+        """Alias for get_by_challenge_id."""
+        return await self.get_by_challenge_id(challenge_id)
+
     async def get_by_sha256(self, challenge_id: int, sha256: str) -> ChallengeFile | None:
         """Finds if a file with identical SHA-256 already exists for this challenge."""
         stmt = select(ChallengeFile).where(

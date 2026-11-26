@@ -17,6 +17,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.analysis import plugins as _register_plugins  # noqa: F401
 from app.api.v1.api import api_v1_router
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
@@ -44,16 +45,17 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         database_url=settings.database_url_sync,
     )
 
-    # Initialize database tables and seed roles
-    try:
-        await init_db()
-        logger.info("database_ready")
-    except Exception as exc:
-        logger.warning(
-            "database_initialization_deferred",
-            warning="Could not connect to database during startup. Tables will be created once DB is available.",
-            error=str(exc),
-        )
+    # Initialize database tables and seed roles (skipped during automated testing)
+    if settings.APP_ENV != "testing":
+        try:
+            await init_db()
+            logger.info("database_ready")
+        except Exception as exc:
+            logger.warning(
+                "database_initialization_deferred",
+                warning="Could not connect to database during startup. Tables will be created once DB is available.",
+                error=str(exc),
+            )
 
     yield  # Application processes requests here
 

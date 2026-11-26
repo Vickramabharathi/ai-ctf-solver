@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     # ---- Application ----
     APP_NAME: str = "CTF-Solver"
     APP_VERSION: str = "0.2.0"
-    APP_ENV: str = "development"  # development | staging | production
+    APP_ENV: str = "development"  # development | staging | production | testing
     DEBUG: bool = True
     LOG_LEVEL: str = "DEBUG"
 
@@ -133,7 +133,7 @@ class Settings(BaseSettings):
     @field_validator("APP_ENV")
     @classmethod
     def validate_app_env(cls, v: str) -> str:
-        allowed = {"development", "staging", "production"}
+        allowed = {"development", "staging", "production", "testing"}
         if v not in allowed:
             raise ValueError(f"APP_ENV must be one of {allowed}, got '{v}'")
         return v

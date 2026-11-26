@@ -20,8 +20,9 @@
 - [Architecture & Design](#architecture--design)
 - [Tech Stack](#tech-stack)
 - [Phase Status](#phase-status)
-- [Getting Started](#getting-started)
 - [Challenge & Workspace System (Phase 3)](#challenge--workspace-system-phase-3)
+- [Static Analysis & Intelligence Engine (Phase 4)](#static-analysis--intelligence-engine-phase-4)
+- [API Documentation & Testing](#api-documentation--testing)
   - [Workspace Folder Structure](#workspace-folder-structure)
   - [Security & Threat Mitigations](#security--threat-mitigations)
 - [API Documentation & Testing](#api-documentation--testing)
@@ -216,9 +217,103 @@ curl -X DELETE "http://localhost:8000/api/v1/challenges/1" \
 
 ---
 
+## 🔍 Static Analysis & Intelligence Engine (Phase 4)
+
+The Challenge Intelligence Engine performs automated, safe static analysis across uploaded files and workspaces to prepare high-quality structured evidence for future multi-agent reasoning.
+
+### Pipeline Architecture
+
+```
+Challenge Files Ready
+        │
+        ▼
+File Intelligence Gathering (MetadataService: SHA256, SHA1, MD5, CRC32, MIME, Magic Bytes, Encoding)
+        │
+        ▼
+Mathematical Entropy Scoring (EntropyService: Shannon Entropy, Chunked Variations, Packed Detection)
+        │
+        ▼
+Plugin Matching & Dispatch (AnalyzerRegistry: Strategy Pattern, Applicable Analyzers Filtering)
+        │
+        ▼
+Static Analyzers Execution (File, Strings, Entropy, IOC, HashID, ELF, PE, Binwalk, PDF, Exif, Office, Yara)
+        │
+        ▼
+Evidence & Indicator Extraction (EvidenceService: Severity Scoring, IOCService: CTF Flags, IPs, URLs, Wallets)
+        │
+        ▼
+Result Normalization (Standardized JSON output, Category Likelihood Voting)
+        │
+        ▼
+PostgreSQL Persistence (AnalysisJobs, AnalysisResults, Plugins, Indicators, Evidence, ToolExecutions)
+```
+
+### Static Analysis Plugins (Modular & Pluggable)
+
+| Plugin Name | Category | Primary Functionality | Tool / Engine |
+|---|---|---|---|
+| `file` | `metadata` | File format, MIME type, magic bytes, text/binary classification | `filetype`, magic bytes |
+| `strings` | `forensics` | Printable ASCII and UTF-16 strings, security keyword matching | Regex, heuristic scoring |
+| `entropy` | `entropy` | Mathematical Shannon entropy (0.0-8.0), sliding window, packer heuristics | `EntropyService` |
+| `ioc` | `ioc` | CTF Flags (`flag{}`, `HTB{}`, `picoCTF{}`), IPs, URLs, Domains, Wallets, Secrets | `IOCService` |
+| `hashid` | `crypto` | Identifies MD5, SHA1, SHA256, bcrypt, NTLM with Hashcat & John modes | `HashService` |
+| `elf` | `binary` | ELF headers, sections, symbols, NX/PIE/Canary/RELRO mitigations | `pyelftools` |
+| `pe` | `binary` | Windows PE32/PE32+ headers, section entropy, imported DLLs/APIs, ASLR/DEP | `pefile` |
+| `binwalk` | `forensics` | Scans for embedded signatures (ZIP, 7z, GZ, PNG, JPG, ELF, PE, PDF, SQLite) | Pure Python scanner |
+| `pdf` | `forensics` | PDF structure, metadata, encryption, dangerous streams (`/JavaScript`, `/Launch`) | Stream & object parser |
+| `exif` | `forensics` | Image dimensions, EXIF tags, comments, trailing data detection | Header unpacker |
+| `office` | `forensics` | Microsoft Office OpenXML docProps, author, revision, embedded VBA macros | XML parser |
+| `yara` | `general` | Heuristic rules for PHP webshells, base64 executables, NOP sleds | Regex pattern matcher |
+| `readelf` | `binary` | Disassembles/inspects ELF section headers and program segments | System CLI / pyelftools |
+| `objdump` | `binary` | Symbol tables and disassembly inspection | System CLI / pyelftools |
+
+---
+
+### Phase 4 cURL Command Examples
+
+#### 1. Start Static Analysis Job
+```bash
+curl -X POST "http://localhost:8000/api/v1/analysis/1/start" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{"enabled_plugins": ["file", "strings", "entropy", "ioc", "hashid", "binwalk", "elf", "pe"]}'
+```
+
+#### 2. Get Analysis Job Status
+```bash
+curl -X GET "http://localhost:8000/api/v1/analysis/1" \
+     -H "Authorization: Bearer <TOKEN>"
+```
+
+#### 3. Get Normalized Results from All Plugins
+```bash
+curl -X GET "http://localhost:8000/api/v1/analysis/1/results" \
+     -H "Authorization: Bearer <TOKEN>"
+```
+
+#### 4. Get Discovered CTF Flags & Indicators (IOCs)
+```bash
+curl -X GET "http://localhost:8000/api/v1/analysis/1/iocs?indicator_type=FLAG" \
+     -H "Authorization: Bearer <TOKEN>"
+```
+
+#### 5. Get Technical Evidence Weighted by Severity
+```bash
+curl -X GET "http://localhost:8000/api/v1/analysis/1/evidence?min_severity=HIGH" \
+     -H "Authorization: Bearer <TOKEN>"
+```
+
+#### 6. Get AI-Ready Challenge Intelligence Summary
+```bash
+curl -X GET "http://localhost:8000/api/v1/analysis/1/summary" \
+     -H "Authorization: Bearer <TOKEN>"
+```
+
+---
+
 ## 🧪 Testing & Verification
 
-Run the complete test suite (68 unit, security, and integration tests):
+Run the complete test suite (93 unit, security, plugin, and API integration tests):
 
 ```bash
 cd backend
