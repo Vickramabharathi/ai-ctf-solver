@@ -7,15 +7,21 @@ Exposes all ORM models for easy imports and Alembic autogenerate discovery.
 """
 
 from app.database.base import Base
+from app.database.models.ai_decision import AIDecision
+from app.database.models.ai_job import AIJob
+from app.database.models.ai_reasoning import AIReasoning
 from app.database.models.analysis_job import AnalysisJob
 from app.database.models.analysis_result import AnalysisResult
 from app.database.models.artifact import Artifact
 from app.database.models.audit_log import AuditLog
 from app.database.models.challenge import Challenge
 from app.database.models.challenge_file import ChallengeFile
+from app.database.models.classification_history import ClassificationHistory
 from app.database.models.evidence import Evidence
 from app.database.models.indicator import Indicator
+from app.database.models.llm_usage import LLMUsage
 from app.database.models.plugin_model import PluginModel
+from app.database.models.prompt_history import PromptHistory
 from app.database.models.role import Role
 from app.database.models.tool_execution import ToolExecution
 from app.database.models.user import User
@@ -38,4 +44,10 @@ __all__ = [
     "Indicator",
     "Evidence",
     "ToolExecution",
+    "AIJob",
+    "AIDecision",
+    "AIReasoning",
+    "PromptHistory",
+    "LLMUsage",
+    "ClassificationHistory",
 ]

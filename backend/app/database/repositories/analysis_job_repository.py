@@ -31,6 +31,8 @@ class AnalysisJobRepository(BaseRepository[AnalysisJob]):
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
+    get_latest_for_challenge = get_latest_by_challenge
+
     async def list_by_challenge(
         self, challenge_id: int, skip: int = 0, limit: int = 50
     ) -> list[AnalysisJob]:

@@ -9,6 +9,7 @@ and diagnostics routes under the /api/v1 prefix.
 
 from fastapi import APIRouter
 
+from app.api.v1.ai.routes import router as ai_router
 from app.api.v1.analysis.routes import router as analysis_router
 from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.challenges.routes import router as challenges_router
@@ -39,6 +40,12 @@ api_v1_router.include_router(
     analysis_router,
     prefix="/analysis",
     tags=["Static Analysis & Intelligence"],
+)
+
+api_v1_router.include_router(
+    ai_router,
+    prefix="/ai",
+    tags=["Explainable AI Classification & Multi-Agent Engine"],
 )
 
 api_v1_router.include_router(

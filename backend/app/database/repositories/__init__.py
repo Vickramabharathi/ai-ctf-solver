@@ -7,12 +7,24 @@ along with the Unit of Work.
 ============================================
 """
 
+from app.database.repositories.ai_decision_repository import AIDecisionRepository
+from app.database.repositories.ai_job_repository import AIJobRepository
+from app.database.repositories.ai_reasoning_repository import AIReasoningRepository
+from app.database.repositories.analysis_job_repository import AnalysisJobRepository
+from app.database.repositories.analysis_result_repository import AnalysisResultRepository
 from app.database.repositories.artifact_repository import ArtifactRepository
 from app.database.repositories.audit_repository import AuditLogRepository
 from app.database.repositories.base import BaseRepository
 from app.database.repositories.challenge_file_repository import ChallengeFileRepository
 from app.database.repositories.challenge_repository import ChallengeRepository
+from app.database.repositories.classification_history_repository import ClassificationHistoryRepository
+from app.database.repositories.evidence_repository import EvidenceRepository
+from app.database.repositories.indicator_repository import IndicatorRepository
+from app.database.repositories.llm_usage_repository import LLMUsageRepository
+from app.database.repositories.plugin_repository import PluginRepository
+from app.database.repositories.prompt_history_repository import PromptHistoryRepository
 from app.database.repositories.role_repository import RoleRepository
+from app.database.repositories.tool_execution_repository import ToolExecutionRepository
 from app.database.repositories.unit_of_work import AbstractUnitOfWork, SqlAlchemyUnitOfWork
 from app.database.repositories.user_repository import UserRepository
 from app.database.repositories.workspace_repository import WorkspaceRepository
@@ -26,6 +38,18 @@ __all__ = [
     "ChallengeFileRepository",
     "WorkspaceRepository",
     "ArtifactRepository",
+    "AnalysisJobRepository",
+    "AnalysisResultRepository",
+    "PluginRepository",
+    "IndicatorRepository",
+    "EvidenceRepository",
+    "ToolExecutionRepository",
+    "AIJobRepository",
+    "AIDecisionRepository",
+    "AIReasoningRepository",
+    "PromptHistoryRepository",
+    "LLMUsageRepository",
+    "ClassificationHistoryRepository",
     "AbstractUnitOfWork",
     "SqlAlchemyUnitOfWork",
 ]
