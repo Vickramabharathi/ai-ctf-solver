@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🛡️ CTF Solver - Adaptive Explainable Multi-Agent AI CTF Solver
 
 > An AI-powered Capture The Flag (CTF) platform that automatically analyzes
@@ -540,3 +541,6 @@ Run code quality and linter checks:
 ```bash
 ruff check .
 ```
+=======
+# ai-ctf-solver
+>>>>>>> cbc9744996492eef678ce7e9a744a363a36d0e15
