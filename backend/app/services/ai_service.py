@@ -10,6 +10,7 @@ and audit trail management using LangGraph.
 import logging
 import time
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException, status
@@ -61,11 +62,11 @@ class ClassificationService:
         for cf in challenge_files:
             files_data.append(
                 {
-                    "filename": cf.original_filename,
+                    "filename": cf.filename,
                     "file_size": cf.file_size,
                     "mime_type": cf.mime_type,
-                    "extension": cf.extension,
-                    "sha256": cf.sha256_hash,
+                    "extension": Path(cf.filename).suffix.lstrip("."),
+                    "sha256": cf.sha256,
                 }
             )
 

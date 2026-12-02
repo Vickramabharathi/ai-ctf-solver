@@ -108,7 +108,8 @@ CTF Solver functions as an **autonomous cybersecurity analyst** built on Clean A
 | **Phase 4** | Static Analysis & Challenge Intelligence Engine | ✅ Complete (93 tests passing) |
 | **Phase 5** | Explainable Multi-Agent AI Challenge Classification Engine (LangGraph) | ✅ Complete (113 tests passing) |
 | **Phase 6** | Autonomous Security Tool Execution Engine (Docker Sandbox) | ✅ Complete (132 tests passing) |
-| **Phase 7** | Multi-Agent Specialist Solvers & RAG Knowledge Base | ⬜ Next |
+| **Phase 7** | Autonomous Multi-Agent Cybersecurity Reasoning System | ✅ Complete (141 tests passing) |
+| **Phase 8** | Self-Learning Memory (RAG / ChromaDB) & Training Analytics | ⬜ Next |
 
 ---
 
@@ -359,11 +360,33 @@ curl -X GET "http://localhost:8000/api/v1/tools/metrics/1" -H "Authorization: Be
 curl -X GET "http://localhost:8000/api/v1/tools/history?challenge_id=1" -H "Authorization: Bearer <TOKEN>"
 ```
 
+## 🧠 Autonomous Multi-Agent Cybersecurity Reasoning System (Phase 7)
+
+Collaboratively evaluates every challenge using **8 independent, replaceable domain specialist agents** orchestrated via **LangGraph**, followed by cross-agent confidence calibration, **Judge Agent** conflict resolution, **Planner Agent** non-exploitative roadmap synthesis, and **AgentMemoryStore** persistence.
+
+### Specialist Agents
+`CryptoAgent`, `WebSecurityAgent`, `ReverseEngineeringAgent`, `ForensicsAgent`, `BinaryExploitationAgent`, `SteganographyAgent`, `OSINTAgent`, `MiscAgent`.
+
+### Phase 7 cURL Examples
+```bash
+# List all 8 specialist agents
+curl -X GET "http://localhost:8000/api/v1/reasoning/agents" -H "Authorization: Bearer <TOKEN>"
+
+# Run collaborative multi-agent reasoning session
+curl -X POST "http://localhost:8000/api/v1/reasoning/1/run" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{}'
+
+# Inspect latest consensus decision, timeline, confidence graph, and solving plan
+curl -X GET "http://localhost:8000/api/v1/reasoning/1/latest" -H "Authorization: Bearer <TOKEN>"
+```
+
 ---
 
 ## 🧪 Testing & Verification
 
-Run the complete test suite (132 unit, security, plugin, sandbox, AI, and API integration tests):
+Run the complete test suite (141 unit, security, plugin, sandbox, AI, multi-agent, and API integration tests):
 
 ```bash
 cd backend

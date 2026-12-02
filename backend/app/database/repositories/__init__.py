@@ -7,6 +7,10 @@ along with the Unit of Work.
 ============================================
 """
 
+from app.database.repositories.agent_confidence_repository import AgentConfidenceRepository
+from app.database.repositories.agent_history_repository import AgentHistoryRepository
+from app.database.repositories.agent_reasoning_repository import AgentReasoningRepository
+from app.database.repositories.agent_session_repository import AgentSessionRepository
 from app.database.repositories.ai_decision_repository import AIDecisionRepository
 from app.database.repositories.ai_job_repository import AIJobRepository
 from app.database.repositories.ai_reasoning_repository import AIReasoningRepository
@@ -24,7 +28,9 @@ from app.database.repositories.execution_job_repository import ExecutionJobRepos
 from app.database.repositories.execution_log_repository import ExecutionLogRepository
 from app.database.repositories.execution_metric_repository import ExecutionMetricRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
+from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
+from app.database.repositories.planner_history_repository import PlannerHistoryRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
 from app.database.repositories.role_repository import RoleRepository
@@ -62,6 +68,12 @@ __all__ = [
     "ToolResultRepository",
     "ExecutionLogRepository",
     "ExecutionMetricRepository",
+    "AgentSessionRepository",
+    "AgentReasoningRepository",
+    "AgentConfidenceRepository",
+    "AgentHistoryRepository",
+    "PlannerHistoryRepository",
+    "JudgeDecisionRepository",
     "AbstractUnitOfWork",
     "SqlAlchemyUnitOfWork",
 ]

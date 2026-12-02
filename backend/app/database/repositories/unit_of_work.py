@@ -2,9 +2,7 @@
 ============================================
 Unit of Work (UoW) Pattern
 ============================================
-Coordinates atomic multi-repository business transactions:
-users, roles, audit_logs, challenges, challenge_files, workspaces,
-artifacts, static analysis, multi-agent AI, and tool execution engines.
+Coordinates atomic multi-repository business transactions across all modules.
 ============================================
 """
 
@@ -12,6 +10,10 @@ from abc import ABC, abstractmethod
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.database.repositories.agent_confidence_repository import AgentConfidenceRepository
+from app.database.repositories.agent_history_repository import AgentHistoryRepository
+from app.database.repositories.agent_reasoning_repository import AgentReasoningRepository
+from app.database.repositories.agent_session_repository import AgentSessionRepository
 from app.database.repositories.ai_decision_repository import AIDecisionRepository
 from app.database.repositories.ai_job_repository import AIJobRepository
 from app.database.repositories.ai_reasoning_repository import AIReasoningRepository
@@ -28,7 +30,9 @@ from app.database.repositories.execution_job_repository import ExecutionJobRepos
 from app.database.repositories.execution_log_repository import ExecutionLogRepository
 from app.database.repositories.execution_metric_repository import ExecutionMetricRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
+from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
+from app.database.repositories.planner_history_repository import PlannerHistoryRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
 from app.database.repositories.role_repository import RoleRepository
@@ -68,6 +72,12 @@ class AbstractUnitOfWork(ABC):
     tool_results: ToolResultRepository
     execution_logs: ExecutionLogRepository
     execution_metrics: ExecutionMetricRepository
+    agent_sessions: AgentSessionRepository
+    agent_reasoning: AgentReasoningRepository
+    agent_confidence: AgentConfidenceRepository
+    agent_history: AgentHistoryRepository
+    planner_history: PlannerHistoryRepository
+    judge_decisions: JudgeDecisionRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -126,6 +136,12 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.tool_results = ToolResultRepository(self._session)
         self.execution_logs = ExecutionLogRepository(self._session)
         self.execution_metrics = ExecutionMetricRepository(self._session)
+        self.agent_sessions = AgentSessionRepository(self._session)
+        self.agent_reasoning = AgentReasoningRepository(self._session)
+        self.agent_confidence = AgentConfidenceRepository(self._session)
+        self.agent_history = AgentHistoryRepository(self._session)
+        self.planner_history = PlannerHistoryRepository(self._session)
+        self.judge_decisions = JudgeDecisionRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
