@@ -52,6 +52,13 @@ from app.database.repositories.retry_verification_repository import (
     SuccessVerificationRepository,
 )
 from app.database.repositories.role_repository import RoleRepository
+from app.database.repositories.solver_repositories import (
+    CompletionMetricRepository,
+    SolutionHistoryRepository,
+    SolvedChallengeRepository,
+    VerificationHistoryRepository,
+    WriteupRepository,
+)
 from app.database.repositories.strategy_history_repository import StrategyHistoryRepository
 from app.database.repositories.tool_execution_repository import ToolExecutionRepository
 from app.database.repositories.tool_registry_repository import ToolRegistryRepository
@@ -108,6 +115,11 @@ class AbstractUnitOfWork(ABC):
     retrieval_history: RetrievalHistoryRepository
     knowledge_base: KnowledgeBaseRepository
     memory_feedback: MemoryFeedbackRepository
+    solved_challenges: SolvedChallengeRepository
+    solution_history: SolutionHistoryRepository
+    verification_history: VerificationHistoryRepository
+    writeups: WriteupRepository
+    completion_metrics: CompletionMetricRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -185,6 +197,11 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.retrieval_history = RetrievalHistoryRepository(self._session)
         self.knowledge_base = KnowledgeBaseRepository(self._session)
         self.memory_feedback = MemoryFeedbackRepository(self._session)
+        self.solved_challenges = SolvedChallengeRepository(self._session)
+        self.solution_history = SolutionHistoryRepository(self._session)
+        self.verification_history = VerificationHistoryRepository(self._session)
+        self.writeups = WriteupRepository(self._session)
+        self.completion_metrics = CompletionMetricRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:

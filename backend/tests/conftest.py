@@ -15,6 +15,7 @@ from pathlib import Path
 
 # Set test environment BEFORE importing any app modules
 os.environ["APP_ENV"] = "testing"
+os.environ.setdefault("RATE_LIMIT_REQUESTS_PER_MINUTE", "2000")
 
 import pytest
 import pytest_asyncio

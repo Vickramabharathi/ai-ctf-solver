@@ -50,6 +50,13 @@ from app.database.repositories.retry_verification_repository import (
     SuccessVerificationRepository,
 )
 from app.database.repositories.role_repository import RoleRepository
+from app.database.repositories.solver_repositories import (
+    CompletionMetricRepository,
+    SolutionHistoryRepository,
+    SolvedChallengeRepository,
+    VerificationHistoryRepository,
+    WriteupRepository,
+)
 from app.database.repositories.strategy_history_repository import StrategyHistoryRepository
 from app.database.repositories.tool_execution_repository import ToolExecutionRepository
 from app.database.repositories.tool_registry_repository import ToolRegistryRepository
@@ -104,6 +111,11 @@ __all__ = [
     "RetrievalHistoryRepository",
     "KnowledgeBaseRepository",
     "MemoryFeedbackRepository",
+    "SolvedChallengeRepository",
+    "SolutionHistoryRepository",
+    "VerificationHistoryRepository",
+    "WriteupRepository",
+    "CompletionMetricRepository",
     "AbstractUnitOfWork",
     "SqlAlchemyUnitOfWork",
 ]

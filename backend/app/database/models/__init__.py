@@ -43,6 +43,13 @@ from app.database.models.reflection_record import ReflectionRecord
 from app.database.models.retrieval_history import RetrievalHistory
 from app.database.models.retry_history import RetryHistory
 from app.database.models.role import Role
+from app.database.models.solved_challenge import SolvedChallenge
+from app.database.models.solver_entities import (
+    CompletionMetric,
+    SolutionHistory,
+    VerificationHistory,
+    Writeup,
+)
 from app.database.models.strategy_history import StrategyHistory
 from app.database.models.success_verification import SuccessVerification
 from app.database.models.tool_execution import ToolExecution
@@ -99,4 +106,9 @@ __all__ = [
     "RetrievalHistory",
     "KnowledgeBaseEntry",
     "MemoryFeedback",
+    "SolvedChallenge",
+    "SolutionHistory",
+    "VerificationHistory",
+    "Writeup",
+    "CompletionMetric",
 ]

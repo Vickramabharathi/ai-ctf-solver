@@ -111,7 +111,8 @@ CTF Solver functions as an **autonomous cybersecurity analyst** built on Clean A
 | **Phase 7** | Autonomous Multi-Agent Cybersecurity Reasoning System | ✅ Complete (141 tests passing) |
 | **Phase 8** | Self-Correcting AI Reasoning & Adaptive Strategy Optimization | ✅ Complete (153 tests passing) |
 | **Phase 9** | Self-Learning Memory & Retrieval-Augmented Generation (RAG) | ✅ Complete (163 tests passing) |
-| **Phase 10** | Personalized Training Analytics & Learning Dashboard | ⬜ Next |
+| **Phase 10** | Autonomous CTF Solving & Verified Flag Validation | ✅ Complete (170 tests passing) |
+| **Phase 11** | Personalized Training Analytics & Learning Dashboard | ⬜ Next |
 
 ---
 
@@ -429,6 +430,27 @@ curl -X POST "http://localhost:8000/api/v1/rag/query" \
      -H "Content-Type: application/json" \
      -d '{"query":"RSA small exponent e=3 PEM","category":"Cryptography","top_k":5}'
 curl -X GET "http://localhost:8000/api/v1/memory/statistics" -H "Authorization: Bearer <TOKEN>"
+```
+
+---
+
+## 🎯 Autonomous CTF Solving & Verified Flag Validation (Phase 10)
+
+End-to-end 6-node LangGraph autonomous solving workflow (`Solve Challenge` -> `Evaluate Results` -> `Verify Candidate Flag` -> `Generate Write-up` -> `Update Memory` -> `Finish`) that retrieves RAG memories, executes approved Phase 6 sandbox tools, detects known and custom regex flag formats, enforces independent multi-method flag verification (`CHALLENGE_VALIDATION`, `EXPECTED_FORMAT`, `PLATFORM_RESPONSE`, `USER_CONFIRMATION`, `INTERNAL_CONSISTENCY`), generates structured Markdown/HTML/PDF write-ups, and persists learning outcomes.
+
+### Phase 10 cURL Examples
+```bash
+# Start autonomous solving workflow for challenge #1
+curl -X POST "http://localhost:8000/api/v1/solver/start/1" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{"custom_flag_patterns":["ACMECTF\\{[A-Za-z0-9_]+\\}"],"max_retries":4}'
+
+# Inspect timeline, verification evidence, generated write-up, and metrics
+curl -X GET "http://localhost:8000/api/v1/solver/1/timeline" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/solver/1/verification" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/solver/1/writeup" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/solver/metrics" -H "Authorization: Bearer <TOKEN>"
 ```
 
 ---

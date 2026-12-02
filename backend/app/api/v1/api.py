@@ -17,6 +17,7 @@ from app.api.v1.health.routes import router as health_router
 from app.api.v1.memory.routes import router as memory_router
 from app.api.v1.rag.routes import router as rag_router
 from app.api.v1.reasoning.routes import router as reasoning_router
+from app.api.v1.solver.routes import router as solver_router
 from app.api.v1.tools.routes import router as tools_router
 from app.api.v1.users.routes import router as users_router
 
@@ -74,6 +75,12 @@ api_v1_router.include_router(
     rag_router,
     prefix="/rag",
     tags=["Retrieval-Augmented Generation (RAG)"],
+)
+
+api_v1_router.include_router(
+    solver_router,
+    prefix="/solver",
+    tags=["Autonomous Solver & Write-ups"],
 )
 
 api_v1_router.include_router(
