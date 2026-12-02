@@ -4,7 +4,7 @@ Unit of Work (UoW) Pattern
 ============================================
 Coordinates atomic multi-repository business transactions:
 users, roles, audit_logs, challenges, challenge_files, workspaces,
-artifacts, static analysis, and multi-agent AI pipelines.
+artifacts, static analysis, multi-agent AI, and tool execution engines.
 ============================================
 """
 
@@ -23,12 +23,18 @@ from app.database.repositories.challenge_file_repository import ChallengeFileRep
 from app.database.repositories.challenge_repository import ChallengeRepository
 from app.database.repositories.classification_history_repository import ClassificationHistoryRepository
 from app.database.repositories.evidence_repository import EvidenceRepository
+from app.database.repositories.execution_history_repository import ExecutionHistoryRepository
+from app.database.repositories.execution_job_repository import ExecutionJobRepository
+from app.database.repositories.execution_log_repository import ExecutionLogRepository
+from app.database.repositories.execution_metric_repository import ExecutionMetricRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
 from app.database.repositories.role_repository import RoleRepository
 from app.database.repositories.tool_execution_repository import ToolExecutionRepository
+from app.database.repositories.tool_registry_repository import ToolRegistryRepository
+from app.database.repositories.tool_result_repository import ToolResultRepository
 from app.database.repositories.user_repository import UserRepository
 from app.database.repositories.workspace_repository import WorkspaceRepository
 from app.database.session import async_session_maker
@@ -56,6 +62,12 @@ class AbstractUnitOfWork(ABC):
     prompt_history: PromptHistoryRepository
     llm_usage: LLMUsageRepository
     classification_history: ClassificationHistoryRepository
+    execution_jobs: ExecutionJobRepository
+    execution_history: ExecutionHistoryRepository
+    tool_registry: ToolRegistryRepository
+    tool_results: ToolResultRepository
+    execution_logs: ExecutionLogRepository
+    execution_metrics: ExecutionMetricRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -108,6 +120,12 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.prompt_history = PromptHistoryRepository(self._session)
         self.llm_usage = LLMUsageRepository(self._session)
         self.classification_history = ClassificationHistoryRepository(self._session)
+        self.execution_jobs = ExecutionJobRepository(self._session)
+        self.execution_history = ExecutionHistoryRepository(self._session)
+        self.tool_registry = ToolRegistryRepository(self._session)
+        self.tool_results = ToolResultRepository(self._session)
+        self.execution_logs = ExecutionLogRepository(self._session)
+        self.execution_metrics = ExecutionMetricRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:

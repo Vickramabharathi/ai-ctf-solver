@@ -18,12 +18,18 @@ from app.database.models.challenge import Challenge
 from app.database.models.challenge_file import ChallengeFile
 from app.database.models.classification_history import ClassificationHistory
 from app.database.models.evidence import Evidence
+from app.database.models.execution_history import ExecutionHistory
+from app.database.models.execution_job import ExecutionJob
+from app.database.models.execution_log import ExecutionLog
+from app.database.models.execution_metric import ExecutionMetric
 from app.database.models.indicator import Indicator
 from app.database.models.llm_usage import LLMUsage
 from app.database.models.plugin_model import PluginModel
 from app.database.models.prompt_history import PromptHistory
 from app.database.models.role import Role
 from app.database.models.tool_execution import ToolExecution
+from app.database.models.tool_registry_model import ToolRegistryModel
+from app.database.models.tool_result import ToolResult
 from app.database.models.user import User
 from app.database.models.user_role import UserRole
 from app.database.models.workspace import Workspace
@@ -50,4 +56,10 @@ __all__ = [
     "PromptHistory",
     "LLMUsage",
     "ClassificationHistory",
+    "ExecutionJob",
+    "ExecutionHistory",
+    "ToolRegistryModel",
+    "ToolResult",
+    "ExecutionLog",
+    "ExecutionMetric",
 ]

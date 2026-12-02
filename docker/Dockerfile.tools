@@ -1,0 +1,50 @@
+# ============================================
+# Autonomous Security Tool Sandbox Container
+# ============================================
+# Hardened Debian/Ubuntu multi-tool image for safe CTF challenge inspection
+# ============================================
+
+FROM debian:bookworm-slim
+
+# Avoid interactive debconf prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install core Linux security tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    file \
+    binutils \
+    bsdmainutils \
+    libimage-exiftool-perl \
+    binwalk \
+    yara \
+    nmap \
+    tshark \
+    foremost \
+    scalpel \
+    gdb \
+    john \
+    hashcat \
+    poppler-utils \
+    curl \
+    wget \
+    ca-certificates \
+    python3 \
+    python3-pip \
+    python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install python-based analysis utilities
+RUN pip install --no-cache-dir --break-system-packages \
+    pefile \
+    hashid \
+    pwntools
+
+# Create unprivileged ctf sandbox user
+RUN useradd -m -u 1000 -s /bin/bash ctfuser && \
+    mkdir -p /workspace && \
+    chown -R ctfuser:ctfuser /workspace
+
+USER ctfuser
+WORKDIR /workspace
+
+CMD ["/bin/bash"]

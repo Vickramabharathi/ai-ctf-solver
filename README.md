@@ -105,7 +105,10 @@ CTF Solver functions as an **autonomous cybersecurity analyst** built on Clean A
 | **Phase 1** | Project Foundation, Settings, Custom Exceptions, Skeleton | ✅ Complete |
 | **Phase 2** | Database Layer, SQLAlchemy 2.0, Alembic, JWT, RBAC, Services, UoW | ✅ Complete |
 | **Phase 3** | Secure Challenge Upload & Isolated Workspace Management | ✅ Complete (68 tests passing) |
-| **Phase 4** | Docker Sandbox & Security Tool Execution Engine | ⬜ Next |
+| **Phase 4** | Static Analysis & Challenge Intelligence Engine | ✅ Complete (93 tests passing) |
+| **Phase 5** | Explainable Multi-Agent AI Challenge Classification Engine (LangGraph) | ✅ Complete (113 tests passing) |
+| **Phase 6** | Autonomous Security Tool Execution Engine (Docker Sandbox) | ✅ Complete (132 tests passing) |
+| **Phase 7** | Multi-Agent Specialist Solvers & RAG Knowledge Base | ⬜ Next |
 
 ---
 
@@ -311,9 +314,56 @@ curl -X GET "http://localhost:8000/api/v1/analysis/1/summary" \
 
 ---
 
+## 🧠 Explainable Multi-Agent AI Classification Engine (Phase 5)
+
+Built with **LangGraph** and a multi-provider AI abstraction layer (`OpenAI`, `Claude`, `Gemini`, `DeepSeek`, `Ollama`, and `Mock` for hermetic tests):
+
+```
+START ─▶ Evidence Reader ─▶ Triage Classifier ─▶ Confidence Evaluator ─▶ SOC Lead Judge ─▶ Specialist Selector ─▶ Strategy Planner ─▶ Store Result ─▶ END
+```
+
+---
+
+## 🛠️ Autonomous Security Tool Execution Engine (Phase 6)
+
+Executes 22 whitelisted cybersecurity tools inside isolated, resource-throttled Docker containers (`docker/Dockerfile.tools`) with zero shell injection exposure and normalized JSON outputs.
+
+### Execution Architecture
+
+```
+AI Execution Plan ─▶ ToolValidationService ─▶ ToolRegistryService ─▶ SandboxService / DockerService ─▶ Isolated Container (/workspace) ─▶ OutputParserService ─▶ PostgreSQL Telemetry
+```
+
+### Phase 6 cURL Command Examples
+
+#### 1. List Registered Security Tools
+```bash
+curl -X GET "http://localhost:8000/api/v1/tools/registry" \
+     -H "Authorization: Bearer <TOKEN>"
+```
+
+#### 2. Execute Security Tool in Isolated Docker Sandbox
+```bash
+curl -X POST "http://localhost:8000/api/v1/tools/execute" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{"challenge_id": 1, "tool_name": "strings", "target_file": "uploads/target.bin", "arguments": ["-a"]}'
+```
+
+#### 3. Query Execution Job Status, Results, Logs & Metrics
+```bash
+curl -X GET "http://localhost:8000/api/v1/tools/jobs/1" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/tools/results/1" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/tools/logs/1" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/tools/metrics/1" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/tools/history?challenge_id=1" -H "Authorization: Bearer <TOKEN>"
+```
+
+---
+
 ## 🧪 Testing & Verification
 
-Run the complete test suite (93 unit, security, plugin, and API integration tests):
+Run the complete test suite (132 unit, security, plugin, sandbox, AI, and API integration tests):
 
 ```bash
 cd backend

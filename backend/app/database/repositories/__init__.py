@@ -19,12 +19,18 @@ from app.database.repositories.challenge_file_repository import ChallengeFileRep
 from app.database.repositories.challenge_repository import ChallengeRepository
 from app.database.repositories.classification_history_repository import ClassificationHistoryRepository
 from app.database.repositories.evidence_repository import EvidenceRepository
+from app.database.repositories.execution_history_repository import ExecutionHistoryRepository
+from app.database.repositories.execution_job_repository import ExecutionJobRepository
+from app.database.repositories.execution_log_repository import ExecutionLogRepository
+from app.database.repositories.execution_metric_repository import ExecutionMetricRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
 from app.database.repositories.role_repository import RoleRepository
 from app.database.repositories.tool_execution_repository import ToolExecutionRepository
+from app.database.repositories.tool_registry_repository import ToolRegistryRepository
+from app.database.repositories.tool_result_repository import ToolResultRepository
 from app.database.repositories.unit_of_work import AbstractUnitOfWork, SqlAlchemyUnitOfWork
 from app.database.repositories.user_repository import UserRepository
 from app.database.repositories.workspace_repository import WorkspaceRepository
@@ -50,6 +56,12 @@ __all__ = [
     "PromptHistoryRepository",
     "LLMUsageRepository",
     "ClassificationHistoryRepository",
+    "ExecutionJobRepository",
+    "ExecutionHistoryRepository",
+    "ToolRegistryRepository",
+    "ToolResultRepository",
+    "ExecutionLogRepository",
+    "ExecutionMetricRepository",
     "AbstractUnitOfWork",
     "SqlAlchemyUnitOfWork",
 ]
