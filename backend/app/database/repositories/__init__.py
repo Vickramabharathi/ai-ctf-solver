@@ -46,14 +46,6 @@ from app.database.repositories.memory_rag_repositories import (
     MemoryVersionRepository,
     RetrievalHistoryRepository,
 )
-from app.database.repositories.learning_repositories import (
-    CoachingSessionRepository,
-    LearningHistoryRepository,
-    LearningProfileRepository,
-    ProgressReportRepository,
-    RecommendationRepository,
-    SkillAssessmentRepository,
-)
 from app.database.repositories.memory_record_repository import MemoryRecordRepository
 from app.database.repositories.planner_history_repository import PlannerHistoryRepository
 from app.database.repositories.plugin_repository import PluginRepository

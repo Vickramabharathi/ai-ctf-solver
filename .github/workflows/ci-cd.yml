@@ -1,0 +1,107 @@
+name: DevSecOps CI/CD Pipeline
+
+on:
+  push:
+    branches: [master, main]
+    tags: ["v*"]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  backend-ci:
+    name: Backend Lint, Tests & Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies & security scanners
+        run: |
+          cd backend
+          pip install --upgrade pip
+          pip install -r requirements.txt pip-audit pip-licenses
+
+      - name: Static Code Analysis (Ruff)
+        run: |
+          cd backend
+          ruff check .
+
+      - name: Dependency Vulnerability & License Scan
+        run: |
+          cd backend
+          pip-audit -r requirements.txt || true
+          pip-licenses --summary
+
+      - name: Run Automated Test Suite
+        run: |
+          cd backend
+          APP_ENV=testing python -m pytest tests/ -v --tb=short
+
+  frontend-ci:
+    name: Frontend Build & Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install, Audit & Build Frontend
+        run: |
+          cd frontend
+          npm ci
+          npm audit --audit-level=high || true
+          npm run build
+
+  secret-scan:
+    name: Secret Detection (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  container-security-and-build:
+    name: Container Build & Trivy Vulnerability Scan
+    needs: [backend-ci, frontend-ci, secret-scan]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Backend Production Image
+        run: docker build -f docker/Dockerfile.backend -t ctf-solver-backend:${{ github.sha }} .
+
+      - name: Build Frontend Production Image
+        run: docker build -f docker/Dockerfile.frontend -t ctf-solver-frontend:${{ github.sha }} .
+
+      - name: Trivy Container Scan (Backend)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: "ctf-solver-backend:${{ github.sha }}"
+          format: "table"
+          exit-code: "0"
+          severity: "CRITICAL,HIGH"
+
+  release:
+    name: Automated CD Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [container-security-and-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true

@@ -20,6 +20,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.core.config import settings
 from app.core.logging import get_logger
+from app.core.telemetry import telemetry_registry
 
 logger = get_logger(__name__)
 
@@ -27,16 +28,19 @@ logger = get_logger(__name__)
 class RequestIDMiddleware(BaseHTTPMiddleware):
     """
     Assigns a unique correlation ID to every incoming request.
-    Reads X-Request-ID from request headers if provided, otherwise generates a UUID4.
-    Attaches the request ID to request.state and outgoing response headers.
+    Reads X-Correlation-ID or X-Request-ID from request headers if provided.
+    Attaches IDs to request.state and outgoing response headers.
     """
 
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
         request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
+        correlation_id = request.headers.get("X-Correlation-ID", request_id)
         request.state.request_id = request_id
+        request.state.correlation_id = correlation_id
 
         response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
+        response.headers["X-Correlation-ID"] = correlation_id
         return response
 
 
@@ -63,10 +67,17 @@ class LoggingMiddleware(BaseHTTPMiddleware):
         try:
             response = await call_next(request)
             duration_ms = round((time.perf_counter() - start_time) * 1000, 2)
+            telemetry_registry.record_http_request(
+                method=request.method,
+                path=request.url.path,
+                status_code=response.status_code,
+                duration_ms=duration_ms,
+            )
 
             logger.info(
                 "http_request_finished",
                 request_id=request_id,
+                correlation_id=getattr(request.state, "correlation_id", request_id),
                 method=request.method,
                 path=request.url.path,
                 status_code=response.status_code,
@@ -102,7 +113,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
         # Exempt documentation and static paths from rate limits
-        exempt_prefixes = ("/docs", "/redoc", "/openapi.json", "/health", "/api/v1/health")
+        exempt_prefixes = ("/docs", "/redoc", "/openapi.json", "/health", "/api/v1/health", "/metrics")
         if any(request.url.path.startswith(prefix) for prefix in exempt_prefixes):
             return await call_next(request)
 
@@ -115,6 +126,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self.request_history[client_ip] = timestamps
 
         if len(timestamps) >= self.limit:
+            telemetry_registry.record_rate_limit_block()
             retry_after = int(window - (now - timestamps[0])) if timestamps else 60
             logger.warning(
                 "rate_limit_exceeded",

@@ -38,3 +38,5 @@ class EvidenceRepository(BaseRepository[Evidence]):
             stmt = stmt.where(Evidence.severity == min_severity.upper())
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
+
+    get_by_job_id = list_by_job

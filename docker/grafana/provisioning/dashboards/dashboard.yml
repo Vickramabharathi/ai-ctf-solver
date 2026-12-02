@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "CTF Solver Dashboards"
+    orgId: 1
+    folder: "CTF Solver"
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards

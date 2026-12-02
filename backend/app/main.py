@@ -14,8 +14,9 @@ Main application module configuring:
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 
 from app.analysis import plugins as _register_plugins  # noqa: F401
 from app.api.v1.api import api_v1_router
@@ -23,7 +24,10 @@ from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import get_logger, setup_logging
 from app.core.middleware import LoggingMiddleware, RateLimitMiddleware, RequestIDMiddleware
+from app.core.telemetry import telemetry_registry
+from app.database.repositories.unit_of_work import AbstractUnitOfWork
 from app.database.session import check_database_connectivity, init_db
+from app.dependencies.database import get_uow
 
 # Initialize structured logging first
 setup_logging()
@@ -98,7 +102,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Request-ID", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
+    expose_headers=["X-Request-ID", "X-Correlation-ID", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
 )
 
 # ---- Register Global Exception Handlers ----
@@ -125,6 +129,43 @@ async def root_health_check() -> dict:
         "database_connected": db_connected,
         "database_latency_ms": latency,
     }
+
+
+@app.get(
+    "/metrics",
+    tags=["Monitoring"],
+    summary="Prometheus Metrics Endpoint",
+    description="Exports application, DB, RAG, tool, agent, coaching, and LLM Prometheus metrics.",
+)
+async def prometheus_metrics(uow: AbstractUnitOfWork = Depends(get_uow)) -> PlainTextResponse:
+    db_connected, latency, _ = await check_database_connectivity()
+    gauges: dict[str, int | float] = {
+        "ctf_db_connected": 1 if db_connected else 0,
+        "ctf_db_latency_ms": round(latency or 0.0, 3),
+    }
+    try:
+        async with uow:
+            gauges["ctf_challenges_total"] = await uow.challenges.count()
+            gauges["ctf_tool_executions_total"] = await uow.execution_jobs.count()
+            gauges["ctf_agent_sessions_total"] = await uow.agent_sessions.count()
+            gauges["ctf_memory_records_total"] = await uow.memory_records.count()
+            gauges["ctf_rag_retrievals_total"] = await uow.retrieval_history.count()
+            gauges["ctf_solved_challenges_total"] = await uow.solved_challenges.count()
+            gauges["ctf_solved_challenges_verified_total"] = await uow.solved_challenges.count(
+                status="SOLVED"
+            )
+            gauges["ctf_coaching_sessions_total"] = await uow.coaching_sessions.count()
+            llm_logs = await uow.llm_usage.list(limit=500)
+            gauges["ctf_llm_requests_total"] = len(llm_logs)
+            gauges["ctf_llm_tokens_total"] = sum(
+                int(getattr(item, "total_tokens", 0) or 0) for item in llm_logs
+            )
+    except Exception as exc:
+        logger.debug("prometheus_gauge_query_skipped", error=str(exc))
+    return PlainTextResponse(
+        content=telemetry_registry.render_prometheus(gauges),
+        media_type="text/plain; version=0.0.4; charset=utf-8",
+    )
 
 
 @app.get(

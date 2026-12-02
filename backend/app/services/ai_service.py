@@ -82,8 +82,8 @@ class ClassificationService:
                 iocs_data.append(
                     {
                         "type": ind.indicator_type,
-                        "value": ind.indicator_value,
-                        "severity": ind.severity,
+                        "value": ind.value,
+                        "confidence": ind.confidence,
                         "context": ind.context,
                     }
                 )

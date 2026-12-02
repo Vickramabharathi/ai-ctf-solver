@@ -1,0 +1,65 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "title": "Adaptive Multi-Agent CTF Solver - Production Overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Database Status",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "ctf_db_connected" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Solved Challenges Verified",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "ctf_solved_challenges_verified_total" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Stored RAG Memories",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "ctf_memory_records_total" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "AI Coach Sessions",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "ctf_coaching_sessions_total" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "HTTP Requests Rate",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [{ "expr": "rate(ctf_http_requests_total[1m])" }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Average API Latency (ms) & DB Latency (ms)",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "ctf_http_request_duration_ms_avg", "legendFormat": "API Avg (ms)" },
+        { "expr": "ctf_db_latency_ms", "legendFormat": "DB Ping (ms)" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Tool Executions, Agent Sessions & LLM Usage",
+      "gridPos": { "x": 0, "y": 12, "w": 24, "h": 8 },
+      "targets": [
+        { "expr": "ctf_tool_executions_total", "legendFormat": "Sandbox Tool Runs" },
+        { "expr": "ctf_agent_sessions_total", "legendFormat": "Multi-Agent Sessions" },
+        { "expr": "ctf_llm_requests_total", "legendFormat": "LLM Calls" }
+      ]
+    }
+  ]
+}

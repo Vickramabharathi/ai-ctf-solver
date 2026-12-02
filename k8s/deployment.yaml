@@ -1,0 +1,146 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ctf-solver
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctf-solver-backend
+  namespace: ctf-solver
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ctf-solver-backend
+  template:
+    metadata:
+      labels:
+        app: ctf-solver-backend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: backend
+          image: ctf-solver-backend:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_ENV
+              value: "production"
+            - name: POSTGRES_HOST
+              value: "postgres-service"
+            - name: REDIS_HOST
+              value: "redis-service"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctf-solver-backend
+  namespace: ctf-solver
+spec:
+  selector:
+    app: ctf-solver-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ctf-solver-backend-hpa
+  namespace: ctf-solver
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ctf-solver-backend
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 75
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctf-solver-frontend
+  namespace: ctf-solver
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ctf-solver-frontend
+  template:
+    metadata:
+      labels:
+        app: ctf-solver-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ctf-solver-frontend:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctf-solver-frontend
+  namespace: ctf-solver
+spec:
+  selector:
+    app: ctf-solver-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ctf-solver-ingress
+  namespace: ctf-solver
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  rules:
+    - host: ctf-solver.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: ctf-solver-backend
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ctf-solver-frontend
+                port:
+                  number: 80

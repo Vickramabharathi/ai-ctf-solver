@@ -125,7 +125,7 @@ def build_coach_learning_graph(uow: AbstractUnitOfWork) -> Any:
             if latest_analysis:
                 inds = await uow.indicators.get_by_job_id(latest_analysis.id)
                 for ind in inds[:4]:
-                    evidence_items.append(f"{ind.indicator_type}: {ind.indicator_value}")
+                    evidence_items.append(f"{ind.indicator_type}: {ind.value}")
 
         snapshot = AnalyticsEngine.compute_snapshot(
             solved_sessions=solved_sessions,

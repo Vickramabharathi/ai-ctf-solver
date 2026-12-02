@@ -97,8 +97,8 @@ class ReasoningService:
                 "indicators": [
                     {
                         "type": i.indicator_type,
-                        "value": i.indicator_value,
-                        "severity": i.severity,
+                        "value": i.value,
+                        "confidence": i.confidence,
                     }
                     for i in indicators
                 ],

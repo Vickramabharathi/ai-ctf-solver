@@ -33,3 +33,5 @@ class IndicatorRepository(BaseRepository[Indicator]):
     async def get_flags_by_job(self, job_id: int) -> list[Indicator]:
         """Convenience method to retrieve discovered CTF flags for a job."""
         return await self.list_by_job(job_id, indicator_type="FLAG")
+
+    get_by_job_id = list_by_job
