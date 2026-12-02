@@ -6,6 +6,7 @@ import AgentConfidenceGraph from "./components/AgentConfidenceGraph";
 import DecisionTree from "./components/DecisionTree";
 import PlannerView from "./components/PlannerView";
 import EvidenceViewer from "./components/EvidenceViewer";
+import SelfCorrectionView from "./components/SelfCorrectionView";
 
 const DEFAULT_CATALOG = [
   { name: "CryptoAgent", domain: "Cryptography", description: "Classical ciphers, RSA, AES, ECC, JWT, hashes", toolkit: ["CyberChef", "Hashcat", "John", "RsaCtfTool"] },
@@ -25,6 +26,7 @@ const TABS = [
   { id: "decision", label: "Decision Tree" },
   { id: "planner", label: "Planner View" },
   { id: "evidence", label: "Evidence Viewer" },
+  { id: "self_correction", label: "Self-Correction Loop" },
 ];
 
 export default function App() {
@@ -33,6 +35,7 @@ export default function App() {
   const [token, setToken] = useState("");
   const [catalog, setCatalog] = useState(DEFAULT_CATALOG);
   const [sessionDetail, setSessionDetail] = useState(null);
+  const [scDetail, setScDetail] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -61,6 +64,48 @@ export default function App() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleStartSelfCorrection = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch(`/api/v1/reasoning/${challengeId}/start`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({}),
+      });
+      if (!res.ok) throw new Error(`Self-correction failed (${res.status})`);
+      setScDetail(await res.json());
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleApproveSession = async (sessionId) => {
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(`/api/v1/reasoning/${sessionId}/approve`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({}),
+    });
+    if (res.ok) setScDetail(await res.json());
+  };
+
+  const handleStopSession = async (sessionId) => {
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(`/api/v1/reasoning/${sessionId}/stop`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ reason: "Stopped via UI" }),
+    });
+    if (res.ok) setScDetail(await res.json());
   };
 
   return (
@@ -140,6 +185,15 @@ export default function App() {
           <EvidenceViewer
             reasonings={sessionDetail?.agent_reasonings}
             session={sessionDetail?.session}
+          />
+        )}
+        {activeTab === "self_correction" && (
+          <SelfCorrectionView
+            scDetail={scDetail}
+            onStartSelfCorrection={handleStartSelfCorrection}
+            onApprove={handleApproveSession}
+            onStop={handleStopSession}
+            isLoading={loading}
           />
         )}
       </main>

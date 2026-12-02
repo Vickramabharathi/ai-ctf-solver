@@ -134,6 +134,14 @@ class Settings(BaseSettings):
     SANDBOX_MEMORY_LIMIT: str = "512m"
     SANDBOX_CPU_LIMIT: float = 1.0
 
+    # ---- Self-Correcting Reasoning & Retry Controller (Phase 8) ----
+    REASONING_MAX_RETRIES: int = 3
+    REASONING_PER_TOOL_TIMEOUT: int = 60
+    REASONING_TOTAL_TIMEOUT_SECONDS: int = 300
+    REASONING_BACKOFF_INITIAL_SECONDS: float = 0.25
+    REASONING_BACKOFF_MULTIPLIER: float = 2.0
+    REASONING_REQUIRE_HUMAN_APPROVAL_RISK_LEVELS: list[str] = ["HIGH", "CRITICAL"]
+
     # ---- Validation ----
     @field_validator("APP_ENV")
     @classmethod

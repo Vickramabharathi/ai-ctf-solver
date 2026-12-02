@@ -27,13 +27,22 @@ from app.database.repositories.execution_history_repository import ExecutionHist
 from app.database.repositories.execution_job_repository import ExecutionJobRepository
 from app.database.repositories.execution_log_repository import ExecutionLogRepository
 from app.database.repositories.execution_metric_repository import ExecutionMetricRepository
+from app.database.repositories.failure_record_repository import FailureRecordRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
 from app.database.repositories.planner_history_repository import PlannerHistoryRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
+from app.database.repositories.reasoning_attempt_repository import ReasoningAttemptRepository
+from app.database.repositories.reasoning_session_repository import ReasoningSessionRepository
+from app.database.repositories.reflection_record_repository import ReflectionRecordRepository
+from app.database.repositories.retry_verification_repository import (
+    RetryHistoryRepository,
+    SuccessVerificationRepository,
+)
 from app.database.repositories.role_repository import RoleRepository
+from app.database.repositories.strategy_history_repository import StrategyHistoryRepository
 from app.database.repositories.tool_execution_repository import ToolExecutionRepository
 from app.database.repositories.tool_registry_repository import ToolRegistryRepository
 from app.database.repositories.tool_result_repository import ToolResultRepository
@@ -74,6 +83,13 @@ __all__ = [
     "AgentHistoryRepository",
     "PlannerHistoryRepository",
     "JudgeDecisionRepository",
+    "ReasoningSessionRepository",
+    "ReasoningAttemptRepository",
+    "FailureRecordRepository",
+    "StrategyHistoryRepository",
+    "ReflectionRecordRepository",
+    "RetryHistoryRepository",
+    "SuccessVerificationRepository",
     "AbstractUnitOfWork",
     "SqlAlchemyUnitOfWork",
 ]

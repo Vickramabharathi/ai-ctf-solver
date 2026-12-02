@@ -29,13 +29,22 @@ from app.database.repositories.execution_history_repository import ExecutionHist
 from app.database.repositories.execution_job_repository import ExecutionJobRepository
 from app.database.repositories.execution_log_repository import ExecutionLogRepository
 from app.database.repositories.execution_metric_repository import ExecutionMetricRepository
+from app.database.repositories.failure_record_repository import FailureRecordRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
 from app.database.repositories.planner_history_repository import PlannerHistoryRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
+from app.database.repositories.reasoning_attempt_repository import ReasoningAttemptRepository
+from app.database.repositories.reasoning_session_repository import ReasoningSessionRepository
+from app.database.repositories.reflection_record_repository import ReflectionRecordRepository
+from app.database.repositories.retry_verification_repository import (
+    RetryHistoryRepository,
+    SuccessVerificationRepository,
+)
 from app.database.repositories.role_repository import RoleRepository
+from app.database.repositories.strategy_history_repository import StrategyHistoryRepository
 from app.database.repositories.tool_execution_repository import ToolExecutionRepository
 from app.database.repositories.tool_registry_repository import ToolRegistryRepository
 from app.database.repositories.tool_result_repository import ToolResultRepository
@@ -78,6 +87,13 @@ class AbstractUnitOfWork(ABC):
     agent_history: AgentHistoryRepository
     planner_history: PlannerHistoryRepository
     judge_decisions: JudgeDecisionRepository
+    reasoning_sessions: ReasoningSessionRepository
+    reasoning_attempts: ReasoningAttemptRepository
+    failure_records: FailureRecordRepository
+    strategy_history: StrategyHistoryRepository
+    reflection_records: ReflectionRecordRepository
+    retry_history: RetryHistoryRepository
+    success_verifications: SuccessVerificationRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -142,6 +158,13 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.agent_history = AgentHistoryRepository(self._session)
         self.planner_history = PlannerHistoryRepository(self._session)
         self.judge_decisions = JudgeDecisionRepository(self._session)
+        self.reasoning_sessions = ReasoningSessionRepository(self._session)
+        self.reasoning_attempts = ReasoningAttemptRepository(self._session)
+        self.failure_records = FailureRecordRepository(self._session)
+        self.strategy_history = StrategyHistoryRepository(self._session)
+        self.reflection_records = ReflectionRecordRepository(self._session)
+        self.retry_history = RetryHistoryRepository(self._session)
+        self.success_verifications = SuccessVerificationRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:

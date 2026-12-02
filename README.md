@@ -109,7 +109,8 @@ CTF Solver functions as an **autonomous cybersecurity analyst** built on Clean A
 | **Phase 5** | Explainable Multi-Agent AI Challenge Classification Engine (LangGraph) | ✅ Complete (113 tests passing) |
 | **Phase 6** | Autonomous Security Tool Execution Engine (Docker Sandbox) | ✅ Complete (132 tests passing) |
 | **Phase 7** | Autonomous Multi-Agent Cybersecurity Reasoning System | ✅ Complete (141 tests passing) |
-| **Phase 8** | Self-Learning Memory (RAG / ChromaDB) & Training Analytics | ⬜ Next |
+| **Phase 8** | Self-Correcting AI Reasoning & Adaptive Strategy Optimization | ✅ Complete (153 tests passing) |
+| **Phase 9** | Self-Learning Vector Memory (RAG / ChromaDB) & Training Analytics | ⬜ Next |
 
 ---
 
@@ -384,9 +385,34 @@ curl -X GET "http://localhost:8000/api/v1/reasoning/1/latest" -H "Authorization:
 
 ---
 
+## 🔄 Self-Correcting AI Reasoning & Strategy Optimization (Phase 8)
+
+12-node stateful **LangGraph** workflow (`MemorySaver` checkpointer) that executes approved Phase 6 tools inside Docker sandboxes, independently verifies solutions (`SuccessVerificationService`), diagnoses failed attempts (`FailureAnalyzer`), reflects with concise evidence-based summaries (`ReflectionAgent`), re-ranks non-duplicate strategies (`StrategyOptimizer`), enforces configurable retry/timeout limits (`RetryController`), and supports human-in-the-loop checkpoints (`/approve` / `/stop`).
+
+### Phase 8 cURL Examples
+```bash
+# Start self-correcting session
+curl -X POST "http://localhost:8000/api/v1/reasoning/1/start" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{"max_retries": 3, "require_human_approval": false}'
+
+# Query session, attempts, failures, and strategies
+curl -X GET "http://localhost:8000/api/v1/reasoning/1" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/reasoning/1/attempts" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/reasoning/1/failures" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/reasoning/1/strategies" -H "Authorization: Bearer <TOKEN>"
+
+# Approve waiting checkpoint or stop session
+curl -X POST "http://localhost:8000/api/v1/reasoning/1/approve" -H "Authorization: Bearer <TOKEN>"
+curl -X POST "http://localhost:8000/api/v1/reasoning/1/stop" -H "Authorization: Bearer <TOKEN>"
+```
+
+---
+
 ## 🧪 Testing & Verification
 
-Run the complete test suite (141 unit, security, plugin, sandbox, AI, multi-agent, and API integration tests):
+Run the complete test suite (unit, security, plugin, sandbox, AI, multi-agent, self-correction, and API integration tests):
 
 ```bash
 cd backend

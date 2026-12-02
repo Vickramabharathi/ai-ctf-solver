@@ -26,13 +26,20 @@ from app.database.models.execution_history import ExecutionHistory
 from app.database.models.execution_job import ExecutionJob
 from app.database.models.execution_log import ExecutionLog
 from app.database.models.execution_metric import ExecutionMetric
+from app.database.models.failure_record import FailureRecord
 from app.database.models.indicator import Indicator
 from app.database.models.judge_decision import JudgeDecision
 from app.database.models.llm_usage import LLMUsage
 from app.database.models.planner_history import PlannerHistory
 from app.database.models.plugin_model import PluginModel
 from app.database.models.prompt_history import PromptHistory
+from app.database.models.reasoning_attempt import ReasoningAttempt
+from app.database.models.reasoning_session import ReasoningSession
+from app.database.models.reflection_record import ReflectionRecord
+from app.database.models.retry_history import RetryHistory
 from app.database.models.role import Role
+from app.database.models.strategy_history import StrategyHistory
+from app.database.models.success_verification import SuccessVerification
 from app.database.models.tool_execution import ToolExecution
 from app.database.models.tool_registry_model import ToolRegistryModel
 from app.database.models.tool_result import ToolResult
@@ -74,4 +81,11 @@ __all__ = [
     "AgentHistory",
     "PlannerHistory",
     "JudgeDecision",
+    "ReasoningSession",
+    "ReasoningAttempt",
+    "FailureRecord",
+    "StrategyHistory",
+    "ReflectionRecord",
+    "RetryHistory",
+    "SuccessVerification",
 ]
