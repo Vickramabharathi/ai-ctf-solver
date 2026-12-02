@@ -375,6 +375,52 @@ class ReasoningOrchestrator:
         )
         await self.uow.commit()
 
+        # Phase 9: Persist verified experiences & reflections into self-learning vector memory
+        if final_status == "SUCCEEDED":
+            from app.schemas.memory import MemoryStoreRequest
+            from app.services.memory_services import MemoryService
+
+            mem_srv = MemoryService(self.uow)
+            attempts_done = final_state.get("attempt_logs", [])
+            last_tool = attempts_done[-1]["strategy"]["tool_name"] if attempts_done else "unknown"
+            await mem_srv.store_memory(
+                MemoryStoreRequest(
+                    memory_type="challenge_memory",
+                    title=f"Solved Challenge #{session.challenge_id} ({session.primary_domain})",
+                    content_summary=(
+                        f"Verified solution using {last_tool} across {session.current_attempt} attempt(s). "
+                        f"Outcome: {final_state.get('stop_reason', 'Verified')}."
+                    ),
+                    category=session.primary_domain,
+                    tools_used=[a["strategy"]["tool_name"] for a in attempts_done],
+                    metadata={
+                        "flag": final_state.get("verified_flag") or "",
+                        "attempts": session.current_attempt,
+                    },
+                    importance_score=0.92,
+                    confidence_score=session.final_confidence,
+                    success_rate=1.0,
+                    source_type="SELF_CORRECTION_SESSION",
+                    source_id=session.id,
+                )
+            )
+        elif final_state.get("reflection_logs"):
+            from app.services.memory_services import ReflectionService
+
+            ref_srv = ReflectionService(self.uow)
+            last_ref = final_state["reflection_logs"][-1]["reflection"]
+            await ref_srv.store_reflection_memory(
+                title=f"Challenge #{session.challenge_id} Reflection",
+                category=session.primary_domain,
+                failure_summary=last_ref.get("what_went_wrong", "Execution failed"),
+                lessons_learned=last_ref.get("why_it_failed", "Adjust strategy"),
+                incorrect_assumptions=last_ref.get("incorrect_assumptions", []),
+                improved_strategy="; ".join(last_ref.get("recommended_changes", ["Try fallback tool"])),
+                tools_used=[
+                    a["strategy"]["tool_name"] for a in final_state.get("attempt_logs", [])
+                ],
+            )
+
     async def get_session_detail(self, session_id: int) -> ReasoningSessionDetailResponse:
         session = await self.uow.reasoning_sessions.get_by_id(session_id)
         if not session:

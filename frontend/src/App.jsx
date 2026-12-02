@@ -7,6 +7,7 @@ import DecisionTree from "./components/DecisionTree";
 import PlannerView from "./components/PlannerView";
 import EvidenceViewer from "./components/EvidenceViewer";
 import SelfCorrectionView from "./components/SelfCorrectionView";
+import MemoryDashboard from "./components/MemoryDashboard";
 
 const DEFAULT_CATALOG = [
   { name: "CryptoAgent", domain: "Cryptography", description: "Classical ciphers, RSA, AES, ECC, JWT, hashes", toolkit: ["CyberChef", "Hashcat", "John", "RsaCtfTool"] },
@@ -27,6 +28,7 @@ const TABS = [
   { id: "planner", label: "Planner View" },
   { id: "evidence", label: "Evidence Viewer" },
   { id: "self_correction", label: "Self-Correction Loop" },
+  { id: "memory_rag", label: "Memory & RAG" },
 ];
 
 export default function App() {
@@ -196,6 +198,7 @@ export default function App() {
             isLoading={loading}
           />
         )}
+        {activeTab === "memory_rag" && <MemoryDashboard token={token} />}
       </main>
     </div>
   );

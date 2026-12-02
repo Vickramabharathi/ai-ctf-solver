@@ -124,10 +124,17 @@ class Settings(BaseSettings):
     DEFAULT_LLM_PROVIDER: str = "openai"
     MOCK_LLM_MODE: bool = False
 
-    # ---- Embeddings & ChromaDB ----
+    # ---- Embeddings & ChromaDB (Phase 9) ----
+    # sentence-transformers | openai | bge | e5 | nomic | deterministic
+    EMBEDDING_PROVIDER: str = "sentence-transformers"
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
+    EMBEDDING_DIMENSION: int = 384
+    VECTOR_DB_BACKEND: str = "chromadb"  # chromadb | local | pinecone | weaviate | milvus | qdrant
     CHROMA_PERSIST_DIR: str = "./chroma_data"
     CHROMA_COLLECTION_NAME: str = "ctf_knowledge"
+    MEMORY_DEFAULT_TTL_DAYS: int = 90
+    MEMORY_DEDUP_SIMILARITY_THRESHOLD: float = 0.94
+    MEMORY_MIN_QUALITY_SCORE: float = 0.25
 
     # ---- Docker Sandbox ----
     SANDBOX_TIMEOUT: int = 60

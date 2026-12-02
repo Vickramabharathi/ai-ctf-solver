@@ -31,6 +31,14 @@ from app.database.repositories.failure_record_repository import FailureRecordRep
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
+from app.database.repositories.memory_rag_repositories import (
+    EmbeddingModelRepository,
+    KnowledgeBaseRepository,
+    MemoryFeedbackRepository,
+    MemoryVersionRepository,
+    RetrievalHistoryRepository,
+)
+from app.database.repositories.memory_record_repository import MemoryRecordRepository
 from app.database.repositories.planner_history_repository import PlannerHistoryRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
@@ -90,6 +98,12 @@ __all__ = [
     "ReflectionRecordRepository",
     "RetryHistoryRepository",
     "SuccessVerificationRepository",
+    "MemoryRecordRepository",
+    "MemoryVersionRepository",
+    "EmbeddingModelRepository",
+    "RetrievalHistoryRepository",
+    "KnowledgeBaseRepository",
+    "MemoryFeedbackRepository",
     "AbstractUnitOfWork",
     "SqlAlchemyUnitOfWork",
 ]

@@ -33,6 +33,14 @@ from app.database.repositories.failure_record_repository import FailureRecordRep
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
+from app.database.repositories.memory_rag_repositories import (
+    EmbeddingModelRepository,
+    KnowledgeBaseRepository,
+    MemoryFeedbackRepository,
+    MemoryVersionRepository,
+    RetrievalHistoryRepository,
+)
+from app.database.repositories.memory_record_repository import MemoryRecordRepository
 from app.database.repositories.planner_history_repository import PlannerHistoryRepository
 from app.database.repositories.plugin_repository import PluginRepository
 from app.database.repositories.prompt_history_repository import PromptHistoryRepository
@@ -94,6 +102,12 @@ class AbstractUnitOfWork(ABC):
     reflection_records: ReflectionRecordRepository
     retry_history: RetryHistoryRepository
     success_verifications: SuccessVerificationRepository
+    memory_records: MemoryRecordRepository
+    memory_versions: MemoryVersionRepository
+    embedding_models: EmbeddingModelRepository
+    retrieval_history: RetrievalHistoryRepository
+    knowledge_base: KnowledgeBaseRepository
+    memory_feedback: MemoryFeedbackRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -165,6 +179,12 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.reflection_records = ReflectionRecordRepository(self._session)
         self.retry_history = RetryHistoryRepository(self._session)
         self.success_verifications = SuccessVerificationRepository(self._session)
+        self.memory_records = MemoryRecordRepository(self._session)
+        self.memory_versions = MemoryVersionRepository(self._session)
+        self.embedding_models = EmbeddingModelRepository(self._session)
+        self.retrieval_history = RetrievalHistoryRepository(self._session)
+        self.knowledge_base = KnowledgeBaseRepository(self._session)
+        self.memory_feedback = MemoryFeedbackRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:

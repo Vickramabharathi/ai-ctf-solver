@@ -110,7 +110,8 @@ CTF Solver functions as an **autonomous cybersecurity analyst** built on Clean A
 | **Phase 6** | Autonomous Security Tool Execution Engine (Docker Sandbox) | ✅ Complete (132 tests passing) |
 | **Phase 7** | Autonomous Multi-Agent Cybersecurity Reasoning System | ✅ Complete (141 tests passing) |
 | **Phase 8** | Self-Correcting AI Reasoning & Adaptive Strategy Optimization | ✅ Complete (153 tests passing) |
-| **Phase 9** | Self-Learning Vector Memory (RAG / ChromaDB) & Training Analytics | ⬜ Next |
+| **Phase 9** | Self-Learning Memory & Retrieval-Augmented Generation (RAG) | ✅ Complete (163 tests passing) |
+| **Phase 10** | Personalized Training Analytics & Learning Dashboard | ⬜ Next |
 
 ---
 
@@ -406,6 +407,28 @@ curl -X GET "http://localhost:8000/api/v1/reasoning/1/strategies" -H "Authorizat
 # Approve waiting checkpoint or stop session
 curl -X POST "http://localhost:8000/api/v1/reasoning/1/approve" -H "Authorization: Bearer <TOKEN>"
 curl -X POST "http://localhost:8000/api/v1/reasoning/1/stop" -H "Authorization: Bearer <TOKEN>"
+```
+
+---
+
+## 🧠 Self-Learning Memory & RAG Engine (Phase 9)
+
+Persistent vector memory (`ChromaVectorStore` with future adapters for Pinecone, Weaviate, Milvus, Qdrant) + multi-model embeddings (`Sentence Transformers`, `OpenAI`, `BGE`, `E5`, `Nomic`) + 7-factor `RankingService` + Fernet sensitive metadata encryption + Chain-of-Thought exclusion.
+
+### Phase 9 cURL Examples
+```bash
+# Store searchable versioned memory
+curl -X POST "http://localhost:8000/api/v1/memory/store" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{"memory_type":"challenge_memory","title":"Weak RSA","content_summary":"Cube root attack for RSA e=3","category":"Cryptography","tools_used":["RsaCtfTool"]}'
+
+# Execute RAG query and inspect performance statistics
+curl -X POST "http://localhost:8000/api/v1/rag/query" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{"query":"RSA small exponent e=3 PEM","category":"Cryptography","top_k":5}'
+curl -X GET "http://localhost:8000/api/v1/memory/statistics" -H "Authorization: Bearer <TOKEN>"
 ```
 
 ---

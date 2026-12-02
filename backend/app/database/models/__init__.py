@@ -21,6 +21,7 @@ from app.database.models.audit_log import AuditLog
 from app.database.models.challenge import Challenge
 from app.database.models.challenge_file import ChallengeFile
 from app.database.models.classification_history import ClassificationHistory
+from app.database.models.embedding_model_record import EmbeddingModelRecord
 from app.database.models.evidence import Evidence
 from app.database.models.execution_history import ExecutionHistory
 from app.database.models.execution_job import ExecutionJob
@@ -29,13 +30,17 @@ from app.database.models.execution_metric import ExecutionMetric
 from app.database.models.failure_record import FailureRecord
 from app.database.models.indicator import Indicator
 from app.database.models.judge_decision import JudgeDecision
+from app.database.models.knowledge_feedback import KnowledgeBaseEntry, MemoryFeedback
 from app.database.models.llm_usage import LLMUsage
+from app.database.models.memory_record import MemoryRecord
+from app.database.models.memory_version import MemoryVersion
 from app.database.models.planner_history import PlannerHistory
 from app.database.models.plugin_model import PluginModel
 from app.database.models.prompt_history import PromptHistory
 from app.database.models.reasoning_attempt import ReasoningAttempt
 from app.database.models.reasoning_session import ReasoningSession
 from app.database.models.reflection_record import ReflectionRecord
+from app.database.models.retrieval_history import RetrievalHistory
 from app.database.models.retry_history import RetryHistory
 from app.database.models.role import Role
 from app.database.models.strategy_history import StrategyHistory
@@ -88,4 +93,10 @@ __all__ = [
     "ReflectionRecord",
     "RetryHistory",
     "SuccessVerification",
+    "MemoryRecord",
+    "MemoryVersion",
+    "EmbeddingModelRecord",
+    "RetrievalHistory",
+    "KnowledgeBaseEntry",
+    "MemoryFeedback",
 ]

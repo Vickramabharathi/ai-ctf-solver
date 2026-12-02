@@ -14,6 +14,8 @@ from app.api.v1.analysis.routes import router as analysis_router
 from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.challenges.routes import router as challenges_router
 from app.api.v1.health.routes import router as health_router
+from app.api.v1.memory.routes import router as memory_router
+from app.api.v1.rag.routes import router as rag_router
 from app.api.v1.reasoning.routes import router as reasoning_router
 from app.api.v1.tools.routes import router as tools_router
 from app.api.v1.users.routes import router as users_router
@@ -60,6 +62,18 @@ api_v1_router.include_router(
     reasoning_router,
     prefix="/reasoning",
     tags=["Multi-Agent Cybersecurity Reasoning System"],
+)
+
+api_v1_router.include_router(
+    memory_router,
+    prefix="/memory",
+    tags=["Self-Learning Memory & Knowledge Base"],
+)
+
+api_v1_router.include_router(
+    rag_router,
+    prefix="/rag",
+    tags=["Retrieval-Augmented Generation (RAG)"],
 )
 
 api_v1_router.include_router(

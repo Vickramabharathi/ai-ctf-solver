@@ -250,6 +250,31 @@ class DockerDriver:
                     container_id="hermetic-host-driver",
                 )
 
+        # Pure-Python safe inspection fallback for 'strings' when host binary is absent
+        if binary == "strings" and command[1:]:
+            import re
+
+            candidate_path = (workspace_dir / command[-1]).resolve()
+            try:
+                candidate_path.relative_to(workspace_dir.resolve())
+                if candidate_path.is_file():
+                    raw_bytes = candidate_path.read_bytes()
+                    extracted = [m.decode("ascii", errors="ignore") for m in re.findall(rb"[ -~]{4,}", raw_bytes)]
+                    duration_ms = max(1, int((time.time() - start_time) * 1000))
+                    return ContainerExecutionResult(
+                        exit_code=0,
+                        stdout="\n".join(extracted),
+                        stderr="",
+                        duration_ms=duration_ms,
+                        container_id="hermetic-python-strings-driver",
+                        cpu_percent=5.0,
+                        memory_mb=16.0,
+                        memory_limit_mb=self.config.memory_limit_mb,
+                        timed_out=False,
+                    )
+            except ValueError:
+                pass
+
         # Simulated deterministic response when tool binary is not installed on host
         duration_ms = int((time.time() - start_time) * 1000)
         simulated_stdout = f"[MOCK_SANDBOX] {binary} executed successfully with arguments: {command[1:]}\n"
