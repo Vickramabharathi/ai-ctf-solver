@@ -13,6 +13,7 @@ from app.api.v1.ai.routes import router as ai_router
 from app.api.v1.analysis.routes import router as analysis_router
 from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.challenges.routes import router as challenges_router
+from app.api.v1.coach.routes import router as coach_router
 from app.api.v1.health.routes import router as health_router
 from app.api.v1.memory.routes import router as memory_router
 from app.api.v1.rag.routes import router as rag_router
@@ -81,6 +82,12 @@ api_v1_router.include_router(
     solver_router,
     prefix="/solver",
     tags=["Autonomous Solver & Write-ups"],
+)
+
+api_v1_router.include_router(
+    coach_router,
+    prefix="/coach",
+    tags=["AI Coach, XAI & Learning Analytics"],
 )
 
 api_v1_router.include_router(

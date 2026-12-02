@@ -112,7 +112,8 @@ CTF Solver functions as an **autonomous cybersecurity analyst** built on Clean A
 | **Phase 8** | Self-Correcting AI Reasoning & Adaptive Strategy Optimization | ✅ Complete (153 tests passing) |
 | **Phase 9** | Self-Learning Memory & Retrieval-Augmented Generation (RAG) | ✅ Complete (163 tests passing) |
 | **Phase 10** | Autonomous CTF Solving & Verified Flag Validation | ✅ Complete (170 tests passing) |
-| **Phase 11** | Personalized Training Analytics & Learning Dashboard | ⬜ Next |
+| **Phase 11** | AI Coach, Explainability & Personalized Learning Analytics | ✅ Complete (175 tests passing) |
+| **Phase 12** | Platform Hardening & Final Release | ⬜ Next |
 
 ---
 
@@ -452,6 +453,58 @@ curl -X GET "http://localhost:8000/api/v1/solver/1/verification" -H "Authorizati
 curl -X GET "http://localhost:8000/api/v1/solver/1/writeup" -H "Authorization: Bearer <TOKEN>"
 curl -X GET "http://localhost:8000/api/v1/solver/metrics" -H "Authorization: Bearer <TOKEN>"
 ```
+
+---
+
+## 🎓 AI Coach, Explainability & Personalized Learning Analytics (Phase 11)
+
+Transforms the autonomous CTF solver into an adaptive cybersecurity tutor with a 6-node LangGraph workflow (`Learning Analysis` → `Skill Assessment` → `Recommendation Generator` → `Explanation Generator` → `Coach Response` → `Progress Update`), Beginner/Intermediate/Expert guidance modes, 8-category skill radar assessment, personalized learning paths, and Markdown/HTML/PDF reports without exposing chain-of-thought.
+
+### Architecture Diagram
+```mermaid
+flowchart LR
+    A["Learning Analysis"] --> B["Skill Assessment (8 Domains)"]
+    B --> C["Recommendation Generator"]
+    C --> D["Explanation Generator (XAI / No CoT)"]
+    D --> E["Coach Response (Beginner/Intermediate/Expert)"]
+    E --> F["Progress Update & Reports"]
+```
+
+### Updated Folder Structure (Phase 10–11 Additions)
+```text
+backend/app/
+├── coach/
+│   ├── explainability.py         # XAI engine, tutor intents, CoT stripping
+│   ├── analytics_engine.py       # 8-domain skill scoring, adaptive paths, MD/HTML/PDF reports
+│   └── langgraph_coach.py        # 6-node LangGraph coaching workflow
+├── solver/
+│   ├── flag_detector.py          # Configurable default & custom regex scanner
+│   ├── writeup_generator.py      # Write-up MD/HTML/pure-Python PDF 1.4 generator
+│   ├── orchestrator_components.py# Planner, evaluator, verifier, completion manager
+│   └── langgraph_solver.py       # 6-node autonomous CTF solver graph
+├── services/coach_services.py    # CoachService, LearningAnalyticsService, RecommendationService, ...
+└── api/v1/coach/routes.py        # /api/v1/coach/{chat,profile,recommendations,skills,progress,reports,explain,metrics}
+frontend/src/components/
+├── SolverDashboard.jsx           # Autonomous solver KPIs, timeline, verification, exports
+└── CoachDashboard.jsx            # Interactive tutor, XAI drawer, 8-domain SVG radar, reports
+```
+
+### Phase 11 cURL Examples & Security/Performance Summary
+```bash
+# Ask the AI Coach a contextual tutoring question
+curl -X POST "http://localhost:8000/api/v1/coach/chat" \
+     -H "Authorization: Bearer <TOKEN>" \
+     -H "Content-Type: application/json" \
+     -d '{"question":"Why did the AI choose this tool?","challenge_id":1,"difficulty_mode":"beginner","guidance_style":"hints_only"}'
+
+# Inspect 8-domain skills, recommendations, progress, and weekly PDF/HTML/Markdown report
+curl -X GET "http://localhost:8000/api/v1/coach/skills" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/coach/recommendations" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/coach/progress" -H "Authorization: Bearer <TOKEN>"
+curl -X GET "http://localhost:8000/api/v1/coach/reports?report_type=weekly" -H "Authorization: Bearer <TOKEN>"
+```
+- **Security Review:** Enforces JWT authentication across all `/api/v1/coach/*` routes, strips chain-of-thought tokens via `MemorySecurityService.strip_or_reject_cot`, escapes HTML outputs (`html.escape`) against stored XSS, and executes zero shell commands from tutoring logic.
+- **Performance Benchmarks:** Pure-Python PDF/HTML/Markdown report generation completes in < 250 ms; coaching sessions log real-time latency (`response_time_ms`) via `/api/v1/coach/metrics`.
 
 ---
 

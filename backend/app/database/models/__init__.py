@@ -31,6 +31,14 @@ from app.database.models.failure_record import FailureRecord
 from app.database.models.indicator import Indicator
 from app.database.models.judge_decision import JudgeDecision
 from app.database.models.knowledge_feedback import KnowledgeBaseEntry, MemoryFeedback
+from app.database.models.learning_entities import (
+    CoachingSession,
+    LearningHistory,
+    LearningProfile,
+    ProgressReport,
+    Recommendation,
+    SkillAssessment,
+)
 from app.database.models.llm_usage import LLMUsage
 from app.database.models.memory_record import MemoryRecord
 from app.database.models.memory_version import MemoryVersion
@@ -111,4 +119,10 @@ __all__ = [
     "VerificationHistory",
     "Writeup",
     "CompletionMetric",
+    "LearningProfile",
+    "SkillAssessment",
+    "LearningHistory",
+    "Recommendation",
+    "ProgressReport",
+    "CoachingSession",
 ]

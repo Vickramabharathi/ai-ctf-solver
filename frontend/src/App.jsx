@@ -9,6 +9,7 @@ import EvidenceViewer from "./components/EvidenceViewer";
 import SelfCorrectionView from "./components/SelfCorrectionView";
 import MemoryDashboard from "./components/MemoryDashboard";
 import SolverDashboard from "./components/SolverDashboard";
+import CoachDashboard from "./components/CoachDashboard";
 
 const DEFAULT_CATALOG = [
   { name: "CryptoAgent", domain: "Cryptography", description: "Classical ciphers, RSA, AES, ECC, JWT, hashes", toolkit: ["CyberChef", "Hashcat", "John", "RsaCtfTool"] },
@@ -31,6 +32,7 @@ const TABS = [
   { id: "self_correction", label: "Self-Correction Loop" },
   { id: "memory_rag", label: "Memory & RAG" },
   { id: "autonomous_solver", label: "Autonomous Solver" },
+  { id: "ai_coach", label: "AI Coach & Learning" },
 ];
 
 export default function App() {
@@ -202,6 +204,7 @@ export default function App() {
         )}
         {activeTab === "memory_rag" && <MemoryDashboard token={token} />}
         {activeTab === "autonomous_solver" && <SolverDashboard token={token} />}
+        {activeTab === "ai_coach" && <CoachDashboard token={token} challengeId={challengeId} />}
       </main>
     </div>
   );

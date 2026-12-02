@@ -32,6 +32,14 @@ from app.database.repositories.execution_metric_repository import ExecutionMetri
 from app.database.repositories.failure_record_repository import FailureRecordRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
+from app.database.repositories.learning_repositories import (
+    CoachingSessionRepository,
+    LearningHistoryRepository,
+    LearningProfileRepository,
+    ProgressReportRepository,
+    RecommendationRepository,
+    SkillAssessmentRepository,
+)
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
 from app.database.repositories.memory_rag_repositories import (
     EmbeddingModelRepository,
@@ -120,6 +128,12 @@ class AbstractUnitOfWork(ABC):
     verification_history: VerificationHistoryRepository
     writeups: WriteupRepository
     completion_metrics: CompletionMetricRepository
+    learning_profiles: LearningProfileRepository
+    skill_assessments: SkillAssessmentRepository
+    learning_history: LearningHistoryRepository
+    recommendations: RecommendationRepository
+    progress_reports: ProgressReportRepository
+    coaching_sessions: CoachingSessionRepository
 
     async def __aenter__(self) -> "AbstractUnitOfWork":
         return self
@@ -202,6 +216,12 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.verification_history = VerificationHistoryRepository(self._session)
         self.writeups = WriteupRepository(self._session)
         self.completion_metrics = CompletionMetricRepository(self._session)
+        self.learning_profiles = LearningProfileRepository(self._session)
+        self.skill_assessments = SkillAssessmentRepository(self._session)
+        self.learning_history = LearningHistoryRepository(self._session)
+        self.recommendations = RecommendationRepository(self._session)
+        self.progress_reports = ProgressReportRepository(self._session)
+        self.coaching_sessions = CoachingSessionRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:

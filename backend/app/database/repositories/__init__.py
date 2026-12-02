@@ -30,6 +30,14 @@ from app.database.repositories.execution_metric_repository import ExecutionMetri
 from app.database.repositories.failure_record_repository import FailureRecordRepository
 from app.database.repositories.indicator_repository import IndicatorRepository
 from app.database.repositories.judge_decision_repository import JudgeDecisionRepository
+from app.database.repositories.learning_repositories import (
+    CoachingSessionRepository,
+    LearningHistoryRepository,
+    LearningProfileRepository,
+    ProgressReportRepository,
+    RecommendationRepository,
+    SkillAssessmentRepository,
+)
 from app.database.repositories.llm_usage_repository import LLMUsageRepository
 from app.database.repositories.memory_rag_repositories import (
     EmbeddingModelRepository,
@@ -37,6 +45,14 @@ from app.database.repositories.memory_rag_repositories import (
     MemoryFeedbackRepository,
     MemoryVersionRepository,
     RetrievalHistoryRepository,
+)
+from app.database.repositories.learning_repositories import (
+    CoachingSessionRepository,
+    LearningHistoryRepository,
+    LearningProfileRepository,
+    ProgressReportRepository,
+    RecommendationRepository,
+    SkillAssessmentRepository,
 )
 from app.database.repositories.memory_record_repository import MemoryRecordRepository
 from app.database.repositories.planner_history_repository import PlannerHistoryRepository
@@ -116,6 +132,12 @@ __all__ = [
     "VerificationHistoryRepository",
     "WriteupRepository",
     "CompletionMetricRepository",
+    "LearningProfileRepository",
+    "SkillAssessmentRepository",
+    "LearningHistoryRepository",
+    "RecommendationRepository",
+    "ProgressReportRepository",
+    "CoachingSessionRepository",
     "AbstractUnitOfWork",
     "SqlAlchemyUnitOfWork",
 ]
